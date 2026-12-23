@@ -218,3 +218,418 @@
       .grid-plans { grid-template-columns: repeat(3, 1fr); }
       .grid-stats { grid-template-columns: repeat(4, 1fr); }
       .grid-2 { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 2.35rem; }
+      .tx-cards { display: none; }
+      .tx-table-wrap { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand" onclick="goPage(state.loggedIn ? 'dashboard' : 'home')">⚡ Lasbit</div>
+    <div class="topbar-actions" id="guestNav">
+      <button class="chip-btn" type="button" onclick="goPage('legal')">Legal &amp; Terms</button>
+      <button class="chip-btn" type="button" onclick="toggleTheme()" id="topThemeBtn">☀️ Light</button>
+      <button class="chip-btn" type="button" onclick="goPage('login')">Login</button>
+      <button class="chip-btn primary" type="button" onclick="goPage('signup')">Sign Up</button>
+    </div>
+    <div class="topbar-actions" id="userNav" style="display:none;">
+      <span class="small" id="topUserEmail"></span>
+      <button class="chip-btn" type="button" onclick="goPage('settings')">Settings</button>
+    </div>
+  </header>
+
+  <div class="app-shell" id="appShell">
+    <!-- DESKTOP SIDEBAR (Only shown when logged in) -->
+    <aside class="sidebar" id="sidebar" style="display:none;">
+      <button type="button" class="active" onclick="goPage('dashboard')" data-nav="dashboard">Hub (Dashboard)</button>
+      <button type="button" onclick="goPage('history')" data-nav="history">My History &amp; Receipts</button>
+      <button type="button" onclick="goPage('legal')" data-nav="legal">Terms &amp; Privacy</button>
+      <button type="button" onclick="goPage('settings')" data-nav="settings">Settings</button>
+      <button type="button" onclick="goPage('admin')" data-nav="admin" id="adminSidebarBtn" style="display:none; color:#f59e0b;">🔒 Owner Profit (Admin)</button>
+      <button type="button" onclick="logoutAccount()" style="color:#ef4444;">Log Out of Account</button>
+    </aside>
+
+    <main class="main-content">
+      <!-- 1. PUBLIC LANDING PAGE -->
+      <section class="page active" id="page-home">
+        <div class="card">
+          <h1>Never Get Stranded Without Data Again</h1>
+          <p class="sub">
+            Simple, transparent annual prepaid mobile data for Ghana. Pay once a year and receive a fresh monthly data allocation automatically every 30 days on MTN, Telecel, or AirtelTigo.
+          </p>
+          <div class="grid-2">
+            <button class="btn" type="button" onclick="goPage('signup')">Get Started — Choose a Plan</button>
+            <button class="btn secondary" type="button" onclick="goPage('login')">Subscriber Login</button>
+          </div>
+          <div class="trust-strip">
+            <span class="trust-pill">🔒 Secured via Hubtel (MoMo &amp; Bank Cards)</span>
+            <span class="trust-pill">📧 Instant Email &amp; SMS Receipts</span>
+            <span class="trust-pill">📅 Strict 30-Day Cycle Expiry</span>
+            <span class="trust-pill">🇬🇭 Ghana Data Protection Compliant</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Choose Your Annual Data Plan</h2>
+          <p class="sub">One upfront annual payment. No monthly deductions. Strict 30-day data expiry (unused data does not roll over).</p>
+          <div class="grid-plans">
+            <div class="plan-card" onclick="pickPlan(1, 'Plan 1 — Starter', 195, 3); goPage('signup');">
+              <div class="title">Plan 1 — Starter (3 GB/mo)</div>
+              <div class="price">GHS 195 / year</div>
+              <ul>
+                <li>✓ 36 GB total annual allocation (12 × 3 GB)</li>
+                <li>✓ Auto-delivered every 30 days</li>
+                <li>✓ Strict 30-day expiry (no rollover)</li>
+                <li>✓ Instant SMS &amp; email receipts</li>
+              </ul>
+            </div>
+            <div class="plan-card selected" onclick="pickPlan(2, 'Plan 2 — Standard', 300, 5); goPage('signup');">
+              <span class="plan-badge">MOST POPULAR</span>
+              <div class="title">Plan 2 — Standard (5 GB/mo)</div>
+              <div class="price">GHS 300 / year</div>
+              <ul>
+                <li>✓ 60 GB total annual allocation (12 × 5 GB)</li>
+                <li>✓ Auto-delivered every 30 days</li>
+                <li>✓ Strict 30-day expiry (no rollover)</li>
+                <li>✓ Instant SMS &amp; email receipts</li>
+              </ul>
+            </div>
+            <div class="plan-card" onclick="pickPlan(3, 'Plan 3 — Power', 600, 10); goPage('signup');">
+              <div class="title">Plan 3 — Power (10 GB/mo)</div>
+              <div class="price">GHS 600 / year</div>
+              <ul>
+                <li>✓ 120 GB total annual allocation (12 × 10 GB)</li>
+                <li>✓ Auto-delivered every 30 days</li>
+                <li>✓ Strict 30-day expiry (no rollover)</li>
+                <li>✓ Instant SMS &amp; email receipts</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SIGN UP & CHECKOUT -->
+      <section class="page" id="page-signup">
+        <div class="card">
+          <h2>Create Your Account &amp; Complete Checkout</h2>
+          <p class="sub">Register with Google or email below to lock in 12 months of scheduled 30-day data deliveries.</p>
+
+          <button class="btn google-btn" type="button" onclick="googleSignUp()">
+            <span>G</span> Sign up with Google
+          </button>
+          <div class="divider"><span>or sign up with email</span></div>
+
+          <div class="grid-plans" style="margin:14px 0;">
+            <div class="plan-card" id="su-plan-1" onclick="pickPlan(1, 'Plan 1 — Starter', 195, 3)">
+              <div class="title">Plan 1 (3 GB/mo)</div>
+              <div class="price">GHS 195/yr</div>
+            </div>
+            <div class="plan-card selected" id="su-plan-2" onclick="pickPlan(2, 'Plan 2 — Standard', 300, 5)">
+              <div class="title">Plan 2 (5 GB/mo)</div>
+              <div class="price">GHS 300/yr</div>
+            </div>
+            <div class="plan-card" id="su-plan-3" onclick="pickPlan(3, 'Plan 3 — Power', 600, 10)">
+              <div class="title">Plan 3 (10 GB/mo)</div>
+              <div class="price">GHS 600/yr</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="suName">Full Name</label>
+              <input id="suName" type="text" placeholder="e.g. Kofi Mensah" />
+              <label for="suEmail">Email Address (for Receipts &amp; Cycle Alerts)</label>
+              <input id="suEmail" type="email" placeholder="e.g. kofi.mensah@email.com" />
+              <label for="suPhone">Ghana Phone / MoMo Number</label>
+              <input id="suPhone" type="tel" placeholder="+233 24 123 4567" />
+            </div>
+            <div>
+              <label for="suNet">Mobile Network</label>
+              <select id="suNet">
+                <option>MTN Ghana</option>
+                <option>Telecel Ghana</option>
+                <option>AirtelTigo (AT)</option>
+              </select>
+              <label for="suPay">Payment Method (Hubtel Secure Checkout)</label>
+              <select id="suPay">
+                <option>Mobile Money (MTN / Telecel / AT)</option>
+                <option>Bank Card (Visa / Mastercard)</option>
+              </select>
+              <label for="suPass">Create Strong Password</label>
+              <input id="suPass" type="password" placeholder="Minimum 8 characters" />
+            </div>
+          </div>
+
+          <div class="check-row">
+            <input type="checkbox" id="suAgree" />
+            <label for="suAgree" style="margin:0; font-weight:400;">
+              I agree to the <a style="color:var(--accent); cursor:pointer;" onclick="goPage('legal')">Terms &amp; Conditions</a>, Privacy Policy, and acknowledge the <strong>Strict 30-Day Data Expiry Policy (No Rollover)</strong>. I consent to receiving payment receipts and expiry notices via Email and SMS.
+            </label>
+          </div>
+          <button class="btn" type="button" id="suSubmitBtn" onclick="completeSignup()">Pay GHS 300.00 Securely via Hubtel</button>
+        </div>
+      </section>
+
+      <!-- 3. LOGIN -->
+      <section class="page" id="page-login">
+        <div class="card" style="max-width:460px; margin:0 auto;">
+          <h2>Sign In to Lasbit</h2>
+          <p class="sub">Access your personal subscription, 30-day cycle status, and receipts.</p>
+
+          <button class="btn google-btn" type="button" onclick="googleSignUp()">
+            <span>G</span> Sign in with Google
+          </button>
+          <div class="divider"><span>or sign in with email</span></div>
+
+          <label for="liId">Registered Phone Number or Email</label>
+          <input id="liId" type="text" placeholder="024 123 4567 or email@domain.com" />
+          <label for="liPass">Password</label>
+          <input id="liPass" type="password" placeholder="Enter your password" />
+          <button class="btn" type="button" onclick="loginAccount()">Sign In Securely</button>
+          <p class="small" style="margin-top:12px; text-align:center;">
+            Don't have an account? <a style="color:var(--accent); cursor:pointer;" onclick="goPage('signup')">Choose a plan and Sign Up</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. HUB / SUBSCRIBER DASHBOARD -->
+      <section class="page" id="page-dashboard">
+        <div class="card">
+          <h2 id="dashWelcome">Welcome back</h2>
+          <p class="sub">Your personal subscriber hub. Business-wide profit figures are strictly restricted to the Owner.</p>
+          <div class="grid-stats">
+            <div class="stat-card"><div class="k">Active Plan</div><div class="v" id="stPlan">Plan 2 (5 GB/mo)</div></div>
+            <div class="stat-card"><div class="k">Annual Fee Paid</div><div class="v ok" id="stFee">GHS 300.00</div></div>
+            <div class="stat-card"><div class="k">Current Cycle</div><div class="v" id="stCycle">Day 12 of 30</div></div>
+            <div class="stat-card"><div class="k">Cycles Remaining</div><div class="v" id="stRem">11 of 12</div></div>
+          </div>
+
+          <div class="progress-wrap">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600;">
+              <span>Current 30-Day Cycle Progress</span>
+              <span class="ok">18 Days Until Next Allocation</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="small">Next automatic delivery: Fresh <span id="stNextGb">5</span> GB bundle provisioned automatically when Day 30 expires.</div>
+          </div>
+
+          <div class="notice-box">
+            <strong>30-Day Expiry Notice:</strong> Unused data from the current cycle expires automatically after 30 days and does <b>not</b> roll over.
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SUBSCRIBER TRANSACTION & DELIVERY HISTORY -->
+      <section class="page" id="page-history">
+        <div class="card">
+          <h2>My Transaction &amp; Delivery History</h2>
+          <p class="sub">Your personal subscriber ledger of annual payments and 30-day bundle deliveries.</p>
+          <div class="tx-cards" id="txCards"></div>
+          <div class="tx-table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LEGAL, TERMS & PRIVACY POLICY -->
+      <section class="page" id="page-legal">
+        <div class="card">
+          <h2>Terms &amp; Conditions and Privacy Policy</h2>
+          <p class="sub">Lasbit Digital Services (Ghana) — Effective December 2026</p>
+          <h3>1. Annual Subscription &amp; Pricing</h3>
+          <p class="small">Subscribers pay a single upfront annual fee: Plan 1 (GHS 195/yr for 3 GB/mo), Plan 2 (GHS 300/yr for 5 GB/mo), or Plan 3 (GHS 600/yr for 10 GB/mo). There are no recurring monthly deductions and no emergency overdraft allocations.</p>
+          <h3>2. Strict 30-Day Data Expiry (No Rollover)</h3>
+          <p class="small">Each monthly data allocation is valid for exactly 30 calendar days from provisioning and does not roll over.</p>
+          <h3>3. Subscriber Registration Details &amp; Email Communications</h3>
+          <p class="small">Subscribers consent to receiving payment receipts, renewal notices, and expiry alerts via email and SMS.</p>
+          <h3>4. Data Protection &amp; Security</h3>
+          <p class="small">Processed in accordance with Ghana's Data Protection Act. Hubtel handles payment collection.</p>
+        </div>
+      </section>
+
+      <!-- 7. SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="card">
+          <h2>Profile &amp; Account Settings</h2>
+          <p class="sub">Manage your theme, subscriber profile, and account session.</p>
+          <div class="grid-2">
+            <div>
+              <label for="profName">Subscriber Name</label>
+              <input id="profName" type="text" />
+            </div>
+            <div>
+              <label for="profPhone">MoMo Number</label>
+              <input id="profPhone" type="tel" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <button class="btn secondary" type="button" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+            <button class="btn danger" type="button" onclick="logoutAccount()">Log Out of Account</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. LOCKED OWNER / ADMIN VIEW -->
+      <section class="page" id="page-admin">
+        <div class="card">
+          <h2>🔒 Owner Profit Dashboard (Admin Only)</h2>
+          <p class="sub">Enforced server-side via <code>role === 'admin'</code>. Subscribers receive <b>403 Forbidden</b>.</p>
+          <div class="grid-stats">
+            <div class="stat-card"><div class="k">Plan 1 Gross Profit/yr</div><div class="v ok">+GHS 33.00</div></div>
+            <div class="stat-card"><div class="k">Plan 2 Gross Profit/yr</div><div class="v ok">+GHS 30.00</div></div>
+            <div class="stat-card"><div class="k">Plan 3 Gross Profit/yr</div><div class="v ok">+GHS 60.00</div></div>
+            <div class="stat-card"><div class="k">Wholesale Benchmark</div><div class="v warn">GHS 4.50 / GB</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION (Only shown when logged in) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" onclick="goPage('dashboard')" data-nav="dashboard">🏠<span>Hub</span></button>
+    <button type="button" onclick="goPage('history')" data-nav="history">📄<span>History</span></button>
+    <button type="button" onclick="goPage('legal')" data-nav="legal">📜<span>Legal</span></button>
+    <button type="button" onclick="goPage('settings')" data-nav="settings">⚙️<span>Settings</span></button>
+  </nav>
+
+  <footer>
+    <span>© 2026 Lasbit — Never Get Stranded Without Data Again</span>
+    <span><a onclick="goPage('legal')">Terms &amp; 30-Day Expiry Policy</a> · <a onclick="goPage('legal')">Privacy Policy</a></span>
+  </footer>
+
+  <script>
+    const state = {
+      loggedIn: false,
+      name: "Kofi Mensah",
+      email: "kofi.mensah@email.com",
+      phone: "024 123 4567",
+      network: "MTN Ghana",
+      role: "subscriber", // Locked to subscriber; owner role requires backend verification
+      planId: 2,
+      planName: "Plan 2 — Standard",
+      annualFee: 300,
+      gb: 5,
+      history: [
+        { date: "Dec 21, 2026", desc: "Cycle 1 Delivery (5 GB — 30-Day Expiry)", amount: "Prepaid", status: "Delivered", cls: "ok" },
+        { date: "Dec 21, 2026", desc: "Annual Plan 2 Payment (Hubtel MoMo)", amount: "GHS 300.00", status: "Paid", cls: "ok" }
+      ]
+    };
+
+    function goPage(id) {
+      if (id === "admin" && state.role !== "admin") {
+        alert("403 Forbidden: Only the Owner (Admin) account can access profit metrics.");
+        return;
+      }
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`page-${id}`).classList.add("active");
+
+      const showAppChrome = state.loggedIn && !["home", "signup", "login"].includes(id);
+      document.getElementById("appShell").classList.toggle("with-sidebar", showAppChrome);
+      document.getElementById("sidebar").style.display = showAppChrome ? "" : "none";
+      document.getElementById("bottomNav").style.display = showAppChrome ? "grid" : "none";
+
+      document.getElementById("guestNav").style.display = state.loggedIn ? "none" : "flex";
+      document.getElementById("userNav").style.display = state.loggedIn ? "flex" : "none";
+
+      document.querySelectorAll("[data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === id);
+      });
+      render();
+    }
+
+    function pickPlan(id, name, fee, gb) {
+      state.planId = id; state.planName = name; state.annualFee = fee; state.gb = gb;
+      [1, 2, 3].forEach(n => {
+        const el = document.getElementById(`su-plan-${n}`);
+        if (el) el.classList.toggle("selected", n === id);
+      });
+      const btn = document.getElementById("suSubmitBtn");
+      if (btn) btn.textContent = `Pay GHS ${fee.toFixed(2)} Securely via Hubtel`;
+      render();
+    }
+
+    function googleSignUp() {
+      const email = prompt("Enter Google email to continue (connect Google OAuth / Firebase / Supabase for live popups):", "subscriber@gmail.com");
+      if (!email) return;
+      state.loggedIn = true;
+      state.email = email.trim();
+      state.name = email.split("@")[0];
+      state.role = "subscriber";
+      goPage("dashboard");
+    }
+
+    function completeSignup() {
+      if (!document.getElementById("suAgree").checked) {
+        alert("Please agree to the Terms & Conditions and 30-Day Data Expiry Policy before continuing.");
+        return;
+      }
+      state.loggedIn = true;
+      state.name = document.getElementById("suName").value.trim() || "Subscriber";
+      state.email = document.getElementById("suEmail").value.trim() || "subscriber@email.com";
+      state.phone = document.getElementById("suPhone").value.trim() || "024 000 0000";
+      state.network = document.getElementById("suNet").value;
+      state.role = "subscriber";
+      const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      state.history = [
+        { date: today, desc: `Cycle 1 Delivery (${state.gb} GB — 30-Day Expiry)`, amount: "Prepaid", status: "Delivered", cls: "ok" },
+        { date: today, desc: `Annual Plan ${state.planId} Payment`, amount: `GHS ${state.annualFee.toFixed(2)}`, status: "Paid", cls: "ok" }
+      ];
+      goPage("dashboard");
+    }
+
+    function loginAccount() {
+      const id = document.getElementById("liId").value.trim();
+      if (id) {
+        state.email = id.includes("@") ? id : state.email;
+        state.phone = !id.includes("@") ? id : state.phone;
+      }
+      state.loggedIn = true;
+      state.role = "subscriber";
+      goPage("dashboard");
+    }
+
+    function logoutAccount() {
+      state.loggedIn = false;
+      state.role = "subscriber";
+      goPage("home");
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("topThemeBtn").textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+
+    function render() {
+      document.getElementById("topUserEmail").textContent = state.email;
+      document.getElementById("dashWelcome").textContent = `Welcome back, ${state.name}`;
+      document.getElementById("stPlan").textContent = `Plan ${state.planId} (${state.gb} GB/mo)`;
+      document.getElementById("stFee").textContent = `GHS ${state.annualFee.toFixed(2)}`;
+      document.getElementById("stNextGb").textContent = state.gb;
+      document.getElementById("profName").value = state.name;
+      document.getElementById("profPhone").value = state.phone;
+      document.getElementById("adminSidebarBtn").style.display = state.role === "admin" ? "block" : "none";
+
+      document.getElementById("txCards").innerHTML = state.history.map(tx => `
+        <div class="tx-card">
+          <div><strong>${tx.desc}</strong><div class="small">${tx.date}</div></div>
+          <div style="text-align:right"><strong>${tx.amount}</strong><div><span class="badge ${tx.cls}">${tx.status}</span></div></div>
+        </div>
+      `).join("");
+
+      document.getElementById("txTableBody").innerHTML = state.history.map(tx => `
+        <tr><td>${tx.date}</td><td>${tx.desc}</td><td>${tx.amount}</td><td><span class="badge ${tx.cls}">${tx.status}</span></td></tr>
+      `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
