@@ -471,6 +471,7 @@
             <button class="btn secondary" type="button" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
             <button class="btn danger" type="button" onclick="logoutAccount()">Log Out of Account</button>
           </div>
+          <button class="btn danger" type="button" onclick="deleteAccount()">Delete My Account</button>
         </div>
       </section>
 
@@ -597,6 +598,19 @@
     function logoutAccount() {
       state.loggedIn = false;
       state.role = "subscriber";
+      goPage("home");
+    }
+
+    function deleteAccount() {
+      const confirmed = prompt(
+        "This will permanently deactivate your Lasbit account and stop future deliveries. Type DELETE to confirm:"
+      );
+      if (confirmed !== "DELETE") return;
+
+      // In production, call DELETE /api/subscriber/account with the user's auth token.
+      state.loggedIn = false;
+      state.role = "subscriber";
+      alert("Your account has been scheduled for deletion and anonymized.");
       goPage("home");
     }
 
