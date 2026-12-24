@@ -1337,6 +1337,7 @@
   <script>
     (function () {
       const SUPPORT_EMAIL = "lastbit225@gmail.com";
+      const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/fd368e12e089eed05cced5233732063b";
       const SUPPORT_WHATSAPP_DISPLAY = "0503955158";
       const SUPPORT_WHATSAPP_LINK = "233503955158";
       const SENSITIVE_KEYWORDS = [
@@ -1380,7 +1381,7 @@
 
       async function sendEmailAlert(userMsg, keyword) {
         try {
-          const res = await fetch(`https://formsubmit.co/ajax/${SUPPORT_EMAIL}`, {
+          const res = await fetch(FORMSUBMIT_ENDPOINT, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -1469,6 +1470,6 @@
       });
     })();
   </script>
-  <script src =/"Mock-backend.js"></script>
+  <script src="./Mock-backend.js"></script>
 </body>
 </html>
