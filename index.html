@@ -646,5 +646,329 @@
     render();
   </script>
   <script src="./Mock-backend.js></script>
-</body>
+<!-- ==================== LASTBIT AI SUPPORT WIDGET ==================== -->
+<style>
+  #lb-chat-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: 2px solid #34d399;
+    color: #ffffff;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+    z-index: 9999;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  #lb-chat-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.55);
+  }
+
+  #lb-chat-box {
+    position: fixed;
+    bottom: 92px;
+    right: 22px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    height: 460px;
+    max-height: calc(100vh - 120px);
+    background: #0b132b;
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
+  }
+  #lb-chat-box.open {
+    display: flex;
+  }
+
+  .lb-header {
+    background: #111c3a;
+    padding: 12px 14px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lb-header-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #ffffff;
+  }
+  .lb-header-sub {
+    font-size: 11px;
+    color: #34d399;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .lb-dot {
+    width: 7px;
+    height: 7px;
+    background: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .lb-close {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .lb-close:hover { color: #ffffff; }
+
+  .lb-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #0b132b;
+  }
+  .lb-msg {
+    max-width: 85%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .lb-bot {
+    align-self: flex-start;
+    background: #1e293b;
+    color: #e2e8f0;
+    border-bottom-left-radius: 4px;
+  }
+  .lb-user {
+    align-self: flex-end;
+    background: #059669;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+  .lb-alert-badge {
+    font-size: 11px;
+    text-align: center;
+    color: #94a3b8;
+    background: rgba(30, 41, 59, 0.6);
+    padding: 5px 8px;
+    border-radius: 8px;
+  }
+
+  .lb-quick {
+    display: flex;
+    gap: 6px;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+    background: #0b132b;
+  }
+  .lb-quick button {
+    background: #111c3a;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lb-quick button:hover {
+    border-color: #10b981;
+    color: #34d399;
+  }
+
+  .lb-input-area {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+    border-top: 1px solid #1e293b;
+    background: #111c3a;
+  }
+  .lb-input-area input {
+    flex: 1;
+    background: #0b132b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+  }
+  .lb-input-area input:focus {
+    border-color: #10b981;
+  }
+  .lb-input-area button {
+    background: #10b981;
+    border: none;
+    border-radius: 8px;
+    padding: 0 12px;
+    color: #0b132b;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .lb-footer {
+    background: #070d1f;
+    padding: 7px 10px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    border-top: 1px solid #1e293b;
+  }
+  .lb-footer a {
+    color: #34d399;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .lb-footer a:hover { text-decoration: underline; }
+</style>
+
+<!-- Floating Circle Button -->
+<button id="lb-chat-btn" aria-label="Open Lastbit Support Chat" onclick="lbToggleChat()">🤖</button>
+
+<!-- Chat Window -->
+<div id="lb-chat-box">
+  <div class="lb-header">
+    <div>
+      <div class="lb-header-title">Lastbit Assistant</div>
+      <div class="lb-header-sub"><span class="lb-dot"></span> AI Support Bot (24/7)</div>
+    </div>
+    <button class="lb-close" onclick="lbToggleChat()" aria-label="Close Chat">&times;</button>
+  </div>
+
+  <div class="lb-messages" id="lb-messages">
+    <div class="lb-alert-badge">🤖 Powered by Lastbit AI — Human team notified for sensitive issues</div>
+    <div class="lb-msg lb-bot">
+      Hi there! Welcome to Lastbit 👋 How can I help you with our annual prepaid data plans today?
+    </div>
+  </div>
+
+  <div class="lb-quick">
+    <button onclick="lbQuickSend('Plan info')">Plan Info</button>
+    <button onclick="lbQuickSend('How does delivery work?')">Delivery</button>
+    <button onclick="lbQuickSend('My MoMo payment failed')">Payment Help</button>
+  </div>
+
+  <div class="lb-input-area">
+    <input type="text" id="lb-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') lbSendMsg()">
+    <button onclick="lbSendMsg()">Send</button>
+  </div>
+
+  <div class="lb-footer">
+    WhatsApp / SMS only (no calls): <a href="https://wa.me/233503955158" target="_blank">0503955158</a>
+    &nbsp;|&nbsp;
+    <a href="mailto:lastbit225@gmail.com">lastbit225@gmail.com</a>
+  </div>
+</div>
+
+<script>
+  const LASTBIT_EMAIL = "lastbit225@gmail.com";
+  const LASTBIT_PHONE = "0503955158"; // WhatsApp & SMS only (no calling)
+
+  // Words that automatically flag a message as sensitive and email Lastbit
+  const SENSITIVE_KEYWORDS = [
+    "fail", "failed", "refund", "scam", "fraud", "deduct", "deducted",
+    "error", "missing", "delay", "not received", "no data", "problem",
+    "issue", "complaint", "angry", "help", "human", "agent", "urgent"
+  ];
+
+  function lbToggleChat() {
+    document.getElementById("lb-chat-box").classList.toggle("open");
+  }
+
+  function lbAddMsg(text, type) {
+    const box = document.getElementById("lb-messages");
+    const div = document.createElement("div");
+    div.className = "lb-msg " + (type === "user" ? "lb-user" : "lb-bot");
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function lbQuickSend(text) {
+    document.getElementById("lb-input").value = text;
+    lbSendMsg();
+  }
+
+  // Silently emails Lastbit when a sensitive message is detected
+  function lbSendEmailAlert(userMessage) {
+    fetch("https://formsubmit.co/ajax/" + LASTBIT_EMAIL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: "Lastbit AI Alert: Sensitive Customer Chat",
+        message: userMessage,
+        timestamp: new Date().toLocaleString()
+      })
+    }).catch(() => {});
+  }
+
+  function lbSendMsg() {
+    const input = document.getElementById("lb-input");
+    const text = input.value.trim();
+    if (!text) return;
+
+    lbAddMsg(text, "user");
+    input.value = "";
+
+    const lower = text.toLowerCase();
+    const isSensitive = SENSITIVE_KEYWORDS.some(word => lower.includes(word));
+
+    setTimeout(() => {
+      if (isSensitive) {
+        lbSendEmailAlert(text);
+        lbAddMsg(
+          "I've flagged this as sensitive and sent an alert to our human team at " +
+          LASTBIT_EMAIL +
+          ". For faster help, you can also send a WhatsApp or SMS message (no calls) to " +
+          LASTBIT_PHONE + ".",
+          "bot"
+        );
+      } else if (lower.includes("plan") || lower.includes("price") || lower.includes("cost")) {
+        lbAddMsg(
+          "We have 3 annual plans:\n• Plan 1 (Starter): GHS 195/yr (3 GB/mo)\n• Plan 2 (Standard): GHS 300/yr (5 GB/mo)\n• Plan 3 (Power): GHS 600/yr (10 GB/mo)",
+          "bot"
+        );
+      } else if (lower.includes("deliver") || lower.includes("how")) {
+        lbAddMsg(
+          "You pay once a year and your monthly data bundle (MTN, Telecel, or AirtelTigo) is automatically delivered every 30 days.",
+          "bot"
+        );
+      } else if (lower.includes("contact") || lower.includes("number") || lower.includes("email") || lower.includes("review")) {
+        lbAddMsg(
+          "You can reach us on WhatsApp or SMS only (no calling) at " +
+          LASTBIT_PHONE +
+          ", or email " + LASTBIT_EMAIL + ".",
+          "bot"
+        );
+      } else {
+        lbAddMsg(
+          "Thanks for reaching out! Ask me about our plans, how delivery works, or message us on WhatsApp/SMS (no calls) at " +
+          LASTBIT_PHONE + ".",
+          "bot"
+        );
+      }
+    }, 450);
+  }
+</script>
+<!-- ==================== END LASTBIT AI SUPPORT WIDGET ==================== -->
+
+    </body>
 </html>
