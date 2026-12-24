@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lasbit — Annual Prepaid Mobile Data | Ghana</title>
+  <title>Lastbit — Annual Prepaid Mobile Data | Ghana</title>
   <style>
     :root {
       --bg: #060b16;
@@ -27,285 +27,648 @@
       --border: #cbd5e1;
       --accent: #059669;
       --accent-dark: #047857;
-      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
-      line-height: 1.55;
-      padding-bottom: 78px;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* TOP NAVIGATION */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* TOP BAR */
     .topbar {
-      position: sticky; top: 0; z-index: 60;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.25rem; color: var(--accent); cursor: pointer; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .chip-btn {
-      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 0.78rem; font-weight: 600;
-      cursor: pointer; min-height: 36px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+      color: var(--text);
     }
-    .chip-btn.primary { background: var(--accent); color: #032018; border-color: var(--accent); }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 200, 150, 0.5);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-pill {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .top-pill:hover {
+      border-color: var(--accent);
+    }
+    .top-pill.primary {
+      background: var(--accent);
+      color: #032018;
+      border-color: var(--accent);
+    }
+    .top-pill.primary:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+    .user-chip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    /* APP SHELL */
-    .app-shell { max-width: 1180px; margin: 0 auto; padding: 16px; }
-    .sidebar { display: none; }
-    .main-content { width: 100%; }
+    /* APP SHELL & SIDEBAR */
+    .app-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 92px;
+    }
+    .sidebar {
+      display: none;
+    }
+    .main-content {
+      width: 100%;
+    }
+    .sidebar-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 76px;
+    }
+    .sidebar-nav button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sidebar-nav button:hover,
+    .sidebar-nav button.active {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
 
     /* MOBILE BOTTOM NAV */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-      display: none; grid-template-columns: repeat(4, 1fr);
-      background: var(--surface); border-top: 1px solid var(--border);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
       padding: 6px 4px;
     }
     .bottom-nav button {
-      background: none; border: none; color: var(--muted);
-      font-size: 0.72rem; font-weight: 600; padding: 8px 4px;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      cursor: pointer; border-radius: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      border-radius: 8px;
     }
-    .bottom-nav button.active { color: var(--accent); background: var(--surface-2); }
+    .bottom-nav button.active {
+      color: var(--accent);
+      background: var(--surface-2);
+    }
 
     /* PAGES & CARDS */
-    .page { display: none; }
-    .page.active { display: block; }
+    .page {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .page.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin: 14px 0 6px;
+    }
+    .card h4 {
+      font-size: 0.95rem;
+      margin: 14px 0 4px;
+      color: var(--accent);
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .small {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 200, 150, 0.14), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow);
     }
-    h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 10px; }
-    h2 { font-size: 1.3rem; margin-bottom: 6px; }
-    h3 { font-size: 1.02rem; margin: 14px 0 6px; color: var(--accent); }
-    .sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
-    .small { font-size: 0.82rem; color: var(--muted); }
-
-    .trust-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .trust-pill {
-      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    [data-theme="light"] .hero {
+      background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), #ffffff);
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(0, 200, 150, 0.12);
+      border: 1px solid rgba(0, 200, 150, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-actions .btn {
+      width: auto;
+      padding: 11px 22px;
+      margin-top: 0;
     }
 
-    .grid-plans, .grid-stats, .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .grid-stats { grid-template-columns: 1fr 1fr; }
+    /* GRIDS & PLANS */
+    .grid-plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
 
     .plan-card {
-      background: var(--surface-2); border: 2px solid var(--border);
-      border-radius: 14px; padding: 18px; cursor: pointer; transition: border-color 0.2s, transform 0.15s;
-      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .plan-card.selected { border-color: var(--accent); }
-    .plan-card:hover { transform: translateY(-2px); }
-    .plan-badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.7rem; font-weight: 700; background: var(--accent); color: #032018;
+    .plan-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .plan-card.selected {
+      border: 2px solid var(--accent);
+      background: rgba(0, 200, 150, 0.09);
+    }
+    .plan-card .title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .plan-card .price {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.25rem;
       margin-bottom: 8px;
     }
-    .plan-card .title { font-weight: 800; font-size: 1.1rem; }
-    .plan-card .price { color: var(--accent); font-weight: 800; font-size: 1.35rem; margin: 6px 0; }
-    .plan-card ul { list-style: none; margin-top: 10px; font-size: 0.83rem; color: var(--muted); }
-    .plan-card li { margin-bottom: 5px; }
-
-    .stat-card {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
+    .plan-card ul {
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: grid;
+      gap: 5px;
     }
-    .stat-card .k { font-size: 0.75rem; color: var(--muted); }
-    .stat-card .v { font-size: 1.18rem; font-weight: 800; margin-top: 4px; }
+    .plan-card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
 
+    /* PROGRESS & NOTICE */
     .progress-wrap {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
     }
     .progress-bar {
-      height: 10px; border-radius: 999px; background: var(--bg);
-      overflow: hidden; margin: 8px 0 6px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+      margin: 8px 0 6px;
     }
-    .progress-fill { height: 100%; width: 40%; background: var(--accent); border-radius: 999px; }
-
+    .progress-fill {
+      height: 100%;
+      width: 40%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
     .notice-box {
-      border: 1px solid var(--warn); background: rgba(245, 158, 11, 0.08);
-      border-radius: 12px; padding: 13px; margin-top: 12px; font-size: 0.84rem;
+      border: 1px solid var(--warn);
+      background: rgba(245, 158, 11, 0.08);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin-top: 12px;
+      font-size: 0.84rem;
     }
 
     /* FORMS */
-    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
     input, select {
-      width: 100%; min-height: 44px; padding: 10px 12px;
-      border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 16px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
     }
     .check-row {
-      display: flex; align-items: flex-start; gap: 10px; margin-top: 14px;
-      font-size: 0.84rem; color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
-    .check-row input[type="checkbox"] { width: 18px; min-height: 18px; margin-top: 3px; accent-color: var(--accent); }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      min-height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
     .btn {
-      width: 100%; min-height: 46px; margin-top: 16px; padding: 12px 16px;
-      border: none; border-radius: 12px; font-weight: 700; font-size: 0.95rem;
-      background: var(--accent); color: #032018; cursor: pointer;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--accent);
+      color: #032018;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .btn:hover { background: var(--accent-dark); color: #fff; }
-    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
-    .btn.google-btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; gap: 10px;
+    .btn:hover {
+      background: var(--accent-dark);
+      color: #fff;
     }
-    .btn.danger { background: rgba(239, 68, 68, 0.14); color: var(--danger); border: 1px solid var(--danger); }
+    .btn.secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .btn.danger {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn.danger:hover {
+      background: rgba(239, 68, 68, 0.22);
+      color: var(--danger);
+    }
+    .google-btn {
+      background: #ffffff;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .google-btn:hover {
+      background: #f3f4f6;
+      color: #111827;
+    }
     .divider {
-      display: flex; align-items: center; text-align: center;
-      margin: 14px 0 4px; color: var(--muted); font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      color: var(--muted);
+      font-size: 0.78rem;
     }
-    .divider::before, .divider::after {
-      content: ""; flex: 1; border-bottom: 1px solid var(--border);
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--border);
     }
-    .divider span { padding: 0 10px; }
+    .divider span {
+      padding: 0 10px;
+    }
 
     /* HISTORY */
-    .tx-cards { display: grid; gap: 10px; }
-    .tx-card {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
-      display: flex; justify-content: space-between; align-items: center;
+    .tx-cards {
+      display: grid;
+      gap: 10px;
     }
-    .tx-table-wrap { display: none; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
-
+    .tx-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tx-table-wrap {
+      display: none;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
     .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px;
-      font-size: 0.73rem; font-weight: 700; background: var(--surface); border: 1px solid var(--border);
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--surface-2);
     }
     .ok { color: var(--accent); }
     .warn { color: var(--warn); }
-    .fail { color: var(--danger); }
+    .danger { color: var(--danger); }
 
+    /* FOOTER */
     footer {
-      max-width: 1180px; margin: 20px auto 0; padding: 16px;
-      border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 0;
     }
-    footer a { color: var(--accent); text-decoration: none; cursor: pointer; }
 
+    /* DESKTOP BREAKPOINT */
     @media (min-width: 768px) {
-      body { padding-bottom: 24px; }
-      .bottom-nav { display: none !important; }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .app-shell {
+        padding-bottom: 32px;
+      }
       .app-shell.with-sidebar {
-        display: grid; grid-template-columns: 235px 1fr; gap: 20px; align-items: start;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 20px;
       }
-      .sidebar {
-        display: flex; flex-direction: column; gap: 6px;
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: 16px; padding: 14px; position: sticky; top: 76px;
+      .app-shell.with-sidebar .sidebar {
+        display: block;
       }
-      .sidebar button {
-        text-align: left; padding: 11px 14px; border-radius: 10px;
-        background: none; border: none; color: var(--muted);
-        font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      .bottom-nav {
+        display: none !important;
       }
-      .sidebar button.active, .sidebar button:hover { background: var(--surface-2); color: var(--accent); }
-      .grid-plans { grid-template-columns: repeat(3, 1fr); }
-      .grid-stats { grid-template-columns: repeat(4, 1fr); }
-      .grid-2 { grid-template-columns: 1fr 1fr; }
-      h1 { font-size: 2.35rem; }
-      .tx-cards { display: none; }
-      .tx-table-wrap { display: block; }
+      .tx-cards {
+        display: none;
+      }
+      .tx-table-wrap {
+        display: block;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- TOPBAR -->
+
+  <!-- TOP BAR -->
   <header class="topbar">
-    <div class="brand" onclick="goPage(state.loggedIn ? 'dashboard' : 'home')">⚡ Lasbit</div>
-    <div class="topbar-actions" id="guestNav">
-      <button class="chip-btn" type="button" onclick="goPage('legal')">Legal &amp; Terms</button>
-      <button class="chip-btn" type="button" onclick="toggleTheme()" id="topThemeBtn">☀️ Light</button>
-      <button class="chip-btn" type="button" onclick="goPage('login')">Login</button>
-      <button class="chip-btn primary" type="button" onclick="goPage('signup')">Sign Up</button>
+    <div class="brand" onclick="goPage('home')">
+      <span class="brand-dot"></span>
+      <span>Lastbit</span>
     </div>
-    <div class="topbar-actions" id="userNav" style="display:none;">
-      <span class="small" id="topUserEmail"></span>
-      <button class="chip-btn" type="button" onclick="goPage('settings')">Settings</button>
+    <div class="topbar-actions">
+      <button class="top-pill" id="topThemeBtn" type="button" onclick="toggleTheme()">Light</button>
+      <div id="guestNav" style="display:flex; gap:8px;">
+        <button class="top-pill" type="button" onclick="goPage('login')">Sign In</button>
+        <button class="top-pill primary" type="button" onclick="goPage('signup')">Get Started</button>
+      </div>
+      <div id="userNav" style="display:none; align-items:center; gap:8px;">
+        <span class="user-chip" id="topUserEmail">kofi.mensah@email.com</span>
+        <button class="top-pill" type="button" onclick="goPage('dashboard')">Hub</button>
+      </div>
     </div>
   </header>
 
+  <!-- MAIN SHELL -->
   <div class="app-shell" id="appShell">
-    <!-- DESKTOP SIDEBAR (Only shown when logged in) -->
+
+    <!-- DESKTOP SIDEBAR (shown when logged in) -->
     <aside class="sidebar" id="sidebar" style="display:none;">
-      <button type="button" class="active" onclick="goPage('dashboard')" data-nav="dashboard">Hub (Dashboard)</button>
-      <button type="button" onclick="goPage('history')" data-nav="history">My History &amp; Receipts</button>
-      <button type="button" onclick="goPage('legal')" data-nav="legal">Terms &amp; Privacy</button>
-      <button type="button" onclick="goPage('settings')" data-nav="settings">Settings</button>
-      <button type="button" onclick="goPage('admin')" data-nav="admin" id="adminSidebarBtn" style="display:none; color:#f59e0b;">🔒 Owner Profit (Admin)</button>
-      <button type="button" onclick="logoutAccount()" style="color:#ef4444;">Log Out of Account</button>
+      <nav class="sidebar-nav">
+        <button type="button" data-nav="dashboard" onclick="goPage('dashboard')">Hub</button>
+        <button type="button" data-nav="history" onclick="goPage('history')">History</button>
+        <button type="button" data-nav="legal" onclick="goPage('legal')">Legal</button>
+        <button type="button" data-nav="settings" onclick="goPage('settings')">Settings</button>
+        <button type="button" id="adminSidebarBtn" style="display:none;" data-nav="admin" onclick="goPage('admin')">Admin Metrics</button>
+      </nav>
     </aside>
 
     <main class="main-content">
-      <!-- 1. PUBLIC LANDING PAGE -->
+
+      <!-- 1. HOME & PLANS -->
       <section class="page active" id="page-home">
-        <div class="card">
-          <h1>Never Get Stranded Without Data Again</h1>
-          <p class="sub">
-            Simple, transparent annual prepaid mobile data for Ghana. Pay once a year and receive a fresh monthly data allocation automatically every 30 days on MTN, Telecel, or AirtelTigo.
-          </p>
-          <div class="grid-2">
-            <button class="btn" type="button" onclick="goPage('signup')">Get Started — Choose a Plan</button>
+        <div class="hero">
+          <span class="hero-tag">Ghana Prepaid Data · 12-Month Automation</span>
+          <h1>Pay once a year. Get fresh mobile data every 30 days automatically.</h1>
+          <p>Lock in 12 consecutive monthly deliveries for MTN Ghana, Telecel Ghana, or AirtelTigo (AT) with secure Hubtel Mobile Money or Card checkout.</p>
+          <div class="hero-actions">
+            <button class="btn" type="button" onclick="goPage('signup')">Choose Your Plan</button>
             <button class="btn secondary" type="button" onclick="goPage('login')">Subscriber Login</button>
-          </div>
-          <div class="trust-strip">
-            <span class="trust-pill">🔒 Secured via Hubtel (MoMo &amp; Bank Cards)</span>
-            <span class="trust-pill">📧 Instant Email &amp; SMS Receipts</span>
-            <span class="trust-pill">📅 Strict 30-Day Cycle Expiry</span>
-            <span class="trust-pill">🇬🇭 Ghana Data Protection Compliant</span>
           </div>
         </div>
 
-        <div class="card">
-          <h2>Choose Your Annual Data Plan</h2>
-          <p class="sub">One upfront annual payment. No monthly deductions. Strict 30-day data expiry (unused data does not roll over).</p>
-          <div class="grid-plans">
-            <div class="plan-card" onclick="pickPlan(1, 'Plan 1 — Starter', 195, 3); goPage('signup');">
-              <div class="title">Plan 1 — Starter (3 GB/mo)</div>
-              <div class="price">GHS 195 / year</div>
-              <ul>
-                <li>✓ 36 GB total annual allocation (12 × 3 GB)</li>
-                <li>✓ Auto-delivered every 30 days</li>
-                <li>✓ Strict 30-day expiry (no rollover)</li>
-                <li>✓ Instant SMS &amp; email receipts</li>
-              </ul>
-            </div>
-            <div class="plan-card selected" onclick="pickPlan(2, 'Plan 2 — Standard', 300, 5); goPage('signup');">
-              <span class="plan-badge">MOST POPULAR</span>
-              <div class="title">Plan 2 — Standard (5 GB/mo)</div>
-              <div class="price">GHS 300 / year</div>
-              <ul>
-                <li>✓ 60 GB total annual allocation (12 × 5 GB)</li>
-                <li>✓ Auto-delivered every 30 days</li>
-                <li>✓ Strict 30-day expiry (no rollover)</li>
-                <li>✓ Instant SMS &amp; email receipts</li>
-              </ul>
-            </div>
-            <div class="plan-card" onclick="pickPlan(3, 'Plan 3 — Power', 600, 10); goPage('signup');">
-              <div class="title">Plan 3 — Power (10 GB/mo)</div>
-              <div class="price">GHS 600 / year</div>
-              <ul>
-                <li>✓ 120 GB total annual allocation (12 × 10 GB)</li>
-                <li>✓ Auto-delivered every 30 days</li>
-                <li>✓ Strict 30-day expiry (no rollover)</li>
-                <li>✓ Instant SMS &amp; email receipts</li>
-              </ul>
-            </div>
+        <h2 style="font-size:1.25rem; margin-bottom:12px;">Annual Prepaid Plans</h2>
+        <div class="grid-plans">
+          <div class="plan-card" onclick="pickPlan(1, 'Plan 1 — Starter', 195, 3); goPage('signup');">
+            <div class="title">Plan 1 — Starter (3 GB/mo)</div>
+            <div class="price">GHS 195 / year</div>
+            <ul>
+              <li>36 GB total annual allocation (12 × 3 GB)</li>
+              <li>Auto-delivered every 30 days</li>
+              <li>Strict 30-day expiry (no rollover)</li>
+              <li>Instant SMS &amp; email receipts</li>
+            </ul>
+          </div>
+
+          <div class="plan-card selected" onclick="pickPlan(2, 'Plan 2 — Standard', 300, 5); goPage('signup');">
+            <div class="title">Plan 2 — Standard (5 GB/mo)</div>
+            <div class="price">GHS 300 / year</div>
+            <ul>
+              <li>60 GB total annual allocation (12 × 5 GB)</li>
+              <li>Auto-delivered every 30 days</li>
+              <li>Strict 30-day expiry (no rollover)</li>
+              <li>Instant SMS &amp; email receipts</li>
+            </ul>
+          </div>
+
+          <div class="plan-card" onclick="pickPlan(3, 'Plan 3 — Power', 600, 10); goPage('signup');">
+            <div class="title">Plan 3 — Power (10 GB/mo)</div>
+            <div class="price">GHS 600 / year</div>
+            <ul>
+              <li>120 GB total annual allocation (12 × 10 GB)</li>
+              <li>Auto-delivered every 30 days</li>
+              <li>Strict 30-day expiry (no rollover)</li>
+              <li>Instant SMS &amp; email receipts</li>
+            </ul>
           </div>
         </div>
       </section>
@@ -317,8 +680,15 @@
           <p class="sub">Register with Google or email below to lock in 12 months of scheduled 30-day data deliveries.</p>
 
           <button class="btn google-btn" type="button" onclick="googleSignUp()">
-            <span>G</span> Sign up with Google
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span>Sign up with Google</span>
           </button>
+
           <div class="divider"><span>or sign up with email</span></div>
 
           <div class="grid-plans" style="margin:14px 0;">
@@ -340,56 +710,72 @@
             <div>
               <label for="suName">Full Name</label>
               <input id="suName" type="text" placeholder="e.g. Kofi Mensah" />
+            </div>
+            <div>
               <label for="suEmail">Email Address (for Receipts &amp; Cycle Alerts)</label>
               <input id="suEmail" type="email" placeholder="e.g. kofi.mensah@email.com" />
+            </div>
+            <div>
               <label for="suPhone">Ghana Phone / MoMo Number</label>
               <input id="suPhone" type="tel" placeholder="+233 24 123 4567" />
             </div>
             <div>
               <label for="suNet">Mobile Network</label>
               <select id="suNet">
-                <option>MTN Ghana</option>
-                <option>Telecel Ghana</option>
-                <option>AirtelTigo (AT)</option>
+                <option value="MTN Ghana">MTN Ghana</option>
+                <option value="Telecel Ghana">Telecel Ghana</option>
+                <option value="AirtelTigo (AT)">AirtelTigo (AT)</option>
               </select>
+            </div>
+            <div>
               <label for="suPay">Payment Method (Hubtel Secure Checkout)</label>
               <select id="suPay">
-                <option>Mobile Money (MTN / Telecel / AT)</option>
-                <option>Bank Card (Visa / Mastercard)</option>
+                <option value="Mobile Money">Mobile Money (MTN / Telecel / AT)</option>
+                <option value="Bank Card">Bank Card (Visa / Mastercard)</option>
               </select>
-              <label for="suPass">Create Strong Password</label>
-              <input id="suPass" type="password" placeholder="Minimum 8 characters" />
             </div>
           </div>
 
           <div class="check-row">
-            <input type="checkbox" id="suAgree" />
+            <input id="suAgree" type="checkbox" />
             <label for="suAgree" style="margin:0; font-weight:400;">
-              I agree to the <a style="color:var(--accent); cursor:pointer;" onclick="goPage('legal')">Terms &amp; Conditions</a>, Privacy Policy, and acknowledge the <strong>Strict 30-Day Data Expiry Policy (No Rollover)</strong>. I consent to receiving payment receipts and expiry notices via Email and SMS.
+              I agree to the <a onclick="goPage('legal')">Terms &amp; Conditions and 30-Day Data Expiry Policy</a>.
             </label>
           </div>
-          <button class="btn" type="button" id="suSubmitBtn" onclick="completeSignup()">Pay GHS 300.00 Securely via Hubtel</button>
+
+          <button class="btn" id="suSubmitBtn" type="button" onclick="completeSignUp()">Pay GHS 300.00 Securely via Hubtel</button>
         </div>
       </section>
 
       <!-- 3. LOGIN -->
       <section class="page" id="page-login">
-        <div class="card" style="max-width:460px; margin:0 auto;">
-          <h2>Sign In to Lasbit</h2>
-          <p class="sub">Access your personal subscription, 30-day cycle status, and receipts.</p>
+        <div class="card" style="max-width:480px; margin:0 auto;">
+          <h2>Sign In to Lastbit</h2>
+          <p class="sub">Access your active data plan, cycle tracker, and payment history.</p>
 
           <button class="btn google-btn" type="button" onclick="googleSignUp()">
-            <span>G</span> Sign in with Google
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            <span>Continue with Google</span>
           </button>
-          <div class="divider"><span>or sign in with email</span></div>
 
-          <label for="liId">Registered Phone Number or Email</label>
-          <input id="liId" type="text" placeholder="024 123 4567 or email@domain.com" />
-          <label for="liPass">Password</label>
-          <input id="liPass" type="password" placeholder="Enter your password" />
+          <div class="divider"><span>or sign in with phone or email</span></div>
+
+          <div>
+            <label for="liId">Registered Phone Number or Email</label>
+            <input id="liId" type="text" placeholder="024 123 4567 or email@domain.com" />
+          </div>
+          <div style="margin-top:12px;">
+            <label for="liPass">Password</label>
+            <input id="liPass" type="password" placeholder="Enter your password" />
+          </div>
           <button class="btn" type="button" onclick="loginAccount()">Sign In Securely</button>
           <p class="small" style="margin-top:12px; text-align:center;">
-            Don't have an account? <a style="color:var(--accent); cursor:pointer;" onclick="goPage('signup')">Choose a plan and Sign Up</a>
+            Don't have an account? <a onclick="goPage('signup')">Choose a plan &amp; sign up</a>
           </p>
         </div>
       </section>
@@ -398,12 +784,25 @@
       <section class="page" id="page-dashboard">
         <div class="card">
           <h2 id="dashWelcome">Welcome back</h2>
-          <p class="sub">Your personal subscriber hub. Business-wide profit figures are strictly restricted to the Owner.</p>
+          <p class="sub">Your personal subscriber hub. Business-wide financial metrics remain restricted to Admins.</p>
+
           <div class="grid-stats">
-            <div class="stat-card"><div class="k">Active Plan</div><div class="v" id="stPlan">Plan 2 (5 GB/mo)</div></div>
-            <div class="stat-card"><div class="k">Annual Fee Paid</div><div class="v ok" id="stFee">GHS 300.00</div></div>
-            <div class="stat-card"><div class="k">Current Cycle</div><div class="v" id="stCycle">Day 12 of 30</div></div>
-            <div class="stat-card"><div class="k">Cycles Remaining</div><div class="v" id="stRem">11 of 12</div></div>
+            <div class="stat-card">
+              <div class="stat-label">Active Plan</div>
+              <div class="stat-val" id="stPlan">Plan 2 (5 GB/mo)</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Annual Fee Paid</div>
+              <div class="stat-val ok" id="stFee">GHS 300.00</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Current Cycle</div>
+              <div class="stat-val" id="stCycle">1 / 12</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Cycles Remaining</div>
+              <div class="stat-val" id="stRem">11 of 12</div>
+            </div>
           </div>
 
           <div class="progress-wrap">
@@ -411,12 +810,16 @@
               <span>Current 30-Day Cycle Progress</span>
               <span class="ok">18 Days Until Next Allocation</span>
             </div>
-            <div class="progress-bar"><div class="progress-fill"></div></div>
-            <div class="small">Next automatic delivery: Fresh <span id="stNextGb">5</span> GB bundle provisioned automatically when Day 30 expires.</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="small">
+              Next automatic delivery: Fresh <strong id="stNextGb">5</strong> GB bundle provisioned automatically.
+            </div>
           </div>
 
           <div class="notice-box">
-            <strong>30-Day Expiry Notice:</strong> Unused data from the current cycle expires automatically after 30 days and does <b>not</b> roll over.
+            <strong>30-Day Expiry Notice:</strong> Unused data from the current cycle expires automatically after 30 days and does not roll over to the next cycle.
           </div>
         </div>
       </section>
@@ -425,30 +828,41 @@
       <section class="page" id="page-history">
         <div class="card">
           <h2>My Transaction &amp; Delivery History</h2>
-          <p class="sub">Your personal subscriber ledger of annual payments and 30-day bundle deliveries.</p>
+          <p class="sub">Your personal subscriber ledger of annual payments and monthly data deliveries.</p>
           <div class="tx-cards" id="txCards"></div>
           <div class="tx-table-wrap">
             <table>
-              <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
               <tbody id="txTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- 6. LEGAL, TERMS & PRIVACY POLICY -->
+      <!-- 6. LEGAL & PRIVACY -->
       <section class="page" id="page-legal">
         <div class="card">
-          <h2>Terms &amp; Conditions and Privacy Policy</h2>
-          <p class="sub">Lasbit Digital Services (Ghana) — Effective December 2026</p>
-          <h3>1. Annual Subscription &amp; Pricing</h3>
-          <p class="small">Subscribers pay a single upfront annual fee: Plan 1 (GHS 195/yr for 3 GB/mo), Plan 2 (GHS 300/yr for 5 GB/mo), or Plan 3 (GHS 600/yr for 10 GB/mo). There are no recurring monthly deductions and no emergency overdraft allocations.</p>
-          <h3>2. Strict 30-Day Data Expiry (No Rollover)</h3>
-          <p class="small">Each monthly data allocation is valid for exactly 30 calendar days from provisioning and does not roll over.</p>
-          <h3>3. Subscriber Registration Details &amp; Email Communications</h3>
-          <p class="small">Subscribers consent to receiving payment receipts, renewal notices, and expiry alerts via email and SMS.</p>
-          <h3>4. Data Protection &amp; Security</h3>
-          <p class="small">Processed in accordance with Ghana's Data Protection Act. Hubtel handles payment collection.</p>
+          <h2>Terms, Privacy &amp; 30-Day Expiry Policy</h2>
+          <p class="sub">Important rules governing your Lastbit annual data subscription.</p>
+
+          <h4>1. Scheduled 30-Day Deliveries</h4>
+          <p class="small">Upon successful payment, your annual subscription unlocks 12 data allocations delivered automatically every 30 days to your registered Ghana mobile number (MTN, Telecel, or AirtelTigo).</p>
+
+          <h4>2. Strict 30-Day Expiry (No Rollover)</h4>
+          <p class="small">Each monthly bundle remains valid for 30 calendar days from delivery. Unused data expires automatically and does not roll over into subsequent cycles.</p>
+
+          <h4>3. Failed Deliveries &amp; Refunds</h4>
+          <p class="small">If a scheduled bundle fails due to network or provisioning issues, report it through the AI Support widget or email <a href="mailto:lastbit225@gmail.com">lastbit225@gmail.com</a> for resolution.</p>
+
+          <h4>4. Data Protection &amp; Security</h4>
+          <p class="small">Processed in accordance with Ghana's Data Protection Act. Hubtel handles payment collection and card/MoMo authorization securely.</p>
         </div>
       </section>
 
@@ -468,42 +882,42 @@
             </div>
           </div>
           <div class="grid-2">
+            <button class="btn secondary" type="button" onclick="saveProfile()">Save Profile Details</button>
             <button class="btn secondary" type="button" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
             <button class="btn danger" type="button" onclick="logoutAccount()">Log Out of Account</button>
+            <button class="btn danger" type="button" onclick="deleteAccount()">Delete My Account</button>
           </div>
-          <button class="btn danger" type="button" onclick="deleteAccount()">Delete My Account</button>
         </div>
       </section>
 
-      <!-- 8. LOCKED OWNER / ADMIN VIEW -->
+      <!-- 8. ADMIN (RESTRICTED) -->
       <section class="page" id="page-admin">
         <div class="card">
-          <h2>🔒 Owner Profit Dashboard (Admin Only)</h2>
-          <p class="sub">Enforced server-side via <code>role === 'admin'</code>. Subscribers receive <b>403 Forbidden</b>.</p>
-          <div class="grid-stats">
-            <div class="stat-card"><div class="k">Plan 1 Gross Profit/yr</div><div class="v ok">+GHS 33.00</div></div>
-            <div class="stat-card"><div class="k">Plan 2 Gross Profit/yr</div><div class="v ok">+GHS 30.00</div></div>
-            <div class="stat-card"><div class="k">Plan 3 Gross Profit/yr</div><div class="v ok">+GHS 60.00</div></div>
-            <div class="stat-card"><div class="k">Wholesale Benchmark</div><div class="v warn">GHS 4.50 / GB</div></div>
-          </div>
+          <h2>Admin Profit &amp; Operations Panel</h2>
+          <p class="sub">Restricted to verified Owner/Admin accounts only.</p>
         </div>
       </section>
+
     </main>
   </div>
 
-  <!-- MOBILE BOTTOM NAVIGATION (Only shown when logged in) -->
+  <!-- MOBILE BOTTOM NAV (Only shown when logged in) -->
   <nav class="bottom-nav" id="bottomNav">
-    <button type="button" onclick="goPage('dashboard')" data-nav="dashboard">🏠<span>Hub</span></button>
-    <button type="button" onclick="goPage('history')" data-nav="history">📄<span>History</span></button>
-    <button type="button" onclick="goPage('legal')" data-nav="legal">📜<span>Legal</span></button>
-    <button type="button" onclick="goPage('settings')" data-nav="settings">⚙️<span>Settings</span></button>
+    <button type="button" onclick="goPage('dashboard')" data-nav="dashboard"><span>🏠</span><span>Hub</span></button>
+    <button type="button" onclick="goPage('history')" data-nav="history"><span>📄</span><span>History</span></button>
+    <button type="button" onclick="goPage('legal')" data-nav="legal"><span>🛡️</span><span>Legal</span></button>
+    <button type="button" onclick="goPage('settings')" data-nav="settings"><span>⚙️</span><span>Settings</span></button>
   </nav>
 
   <footer>
-    <span>© 2026 Lasbit — Never Get Stranded Without Data Again</span>
-    <span><a onclick="goPage('legal')">Terms &amp; 30-Day Expiry Policy</a> · <a onclick="goPage('legal')">Privacy Policy</a></span>
+    <span>© 2026 Lastbit — Never Get Stranded Without Data Again</span>
+    <span>
+      <a onclick="goPage('legal')">Terms &amp; 30-Day Expiry Policy</a> ·
+      <a onclick="goPage('legal')">Privacy Policy</a>
+    </span>
   </footer>
 
+  <!-- APP SCRIPT -->
   <script>
     const state = {
       loggedIn: false,
@@ -522,13 +936,20 @@
       ]
     };
 
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function (m) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+      });
+    }
+
     function goPage(id) {
       if (id === "admin" && state.role !== "admin") {
         alert("403 Forbidden: Only the Owner (Admin) account can access profit metrics.");
         return;
       }
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(`page-${id}`).classList.add("active");
+      const target = document.getElementById("page-" + id);
+      if (target) target.classList.add("active");
 
       const showAppChrome = state.loggedIn && !["home", "signup", "login"].includes(id);
       document.getElementById("appShell").classList.toggle("with-sidebar", showAppChrome);
@@ -542,30 +963,33 @@
         btn.classList.toggle("active", btn.dataset.nav === id);
       });
       render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function pickPlan(id, name, fee, gb) {
-      state.planId = id; state.planName = name; state.annualFee = fee; state.gb = gb;
+      state.planId = id;
+      state.planName = name;
+      state.annualFee = fee;
+      state.gb = gb;
       [1, 2, 3].forEach(n => {
-        const el = document.getElementById(`su-plan-${n}`);
+        const el = document.getElementById("su-plan-" + n);
         if (el) el.classList.toggle("selected", n === id);
       });
       const btn = document.getElementById("suSubmitBtn");
       if (btn) btn.textContent = `Pay GHS ${fee.toFixed(2)} Securely via Hubtel`;
-      render();
     }
 
     function googleSignUp() {
-      const email = prompt("Enter Google email to continue (connect Google OAuth / Firebase / Supabase for live popups):", "subscriber@gmail.com");
+      const email = prompt("Enter Google email to continue (connect Firebase / Supabase OAuth for live popups):", "kofi.mensah@gmail.com");
       if (!email) return;
       state.loggedIn = true;
       state.email = email.trim();
-      state.name = email.split("@")[0];
+      state.name = state.email.split("@")[0];
       state.role = "subscriber";
       goPage("dashboard");
     }
 
-    function completeSignup() {
+    function completeSignUp() {
       if (!document.getElementById("suAgree").checked) {
         alert("Please agree to the Terms & Conditions and 30-Day Data Expiry Policy before continuing.");
         return;
@@ -579,7 +1003,7 @@
       const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
       state.history = [
         { date: today, desc: `Cycle 1 Delivery (${state.gb} GB — 30-Day Expiry)`, amount: "Prepaid", status: "Delivered", cls: "ok" },
-        { date: today, desc: `Annual Plan ${state.planId} Payment`, amount: `GHS ${state.annualFee.toFixed(2)}`, status: "Paid", cls: "ok" }
+        { date: today, desc: `Annual Plan ${state.planId} Payment (Hubtel)`, amount: `GHS ${state.annualFee.toFixed(2)}`, status: "Paid", cls: "ok" }
       ];
       goPage("dashboard");
     }
@@ -595,6 +1019,15 @@
       goPage("dashboard");
     }
 
+    function saveProfile() {
+      const newName = document.getElementById("profName").value.trim();
+      const newPhone = document.getElementById("profPhone").value.trim();
+      if (newName) state.name = newName;
+      if (newPhone) state.phone = newPhone;
+      render();
+      alert("Profile updated locally.");
+    }
+
     function logoutAccount() {
       state.loggedIn = false;
       state.role = "subscriber";
@@ -602,11 +1035,8 @@
     }
 
     function deleteAccount() {
-      const confirmed = prompt(
-        "This will permanently deactivate your Lasbit account and stop future deliveries. Type DELETE to confirm:"
-      );
+      const confirmed = prompt('This will permanently deactivate your Lastbit account and remove personal data. Type DELETE to confirm:');
       if (confirmed !== "DELETE") return;
-
       // In production, call DELETE /api/subscriber/account with the user's auth token.
       state.loggedIn = false;
       state.role = "subscriber";
@@ -618,7 +1048,7 @@
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
-      document.getElementById("topThemeBtn").textContent = next === "dark" ? "☀️ Light" : "🌙 Dark";
+      document.getElementById("topThemeBtn").textContent = next === "dark" ? "Light" : "Dark";
     }
 
     function render() {
@@ -633,342 +1063,412 @@
 
       document.getElementById("txCards").innerHTML = state.history.map(tx => `
         <div class="tx-card">
-          <div><strong>${tx.desc}</strong><div class="small">${tx.date}</div></div>
-          <div style="text-align:right"><strong>${tx.amount}</strong><div><span class="badge ${tx.cls}">${tx.status}</span></div></div>
+          <div>
+            <strong>${escapeHtml(tx.desc)}</strong>
+            <div class="small">${escapeHtml(tx.date)}</div>
+          </div>
+          <div style="text-align:right;">
+            <strong>${escapeHtml(tx.amount)}</strong>
+            <div><span class="badge ${escapeHtml(tx.cls)}">${escapeHtml(tx.status)}</span></div>
+          </div>
         </div>
       `).join("");
 
       document.getElementById("txTableBody").innerHTML = state.history.map(tx => `
-        <tr><td>${tx.date}</td><td>${tx.desc}</td><td>${tx.amount}</td><td><span class="badge ${tx.cls}">${tx.status}</span></td></tr>
+        <tr>
+          <td>${escapeHtml(tx.date)}</td>
+          <td>${escapeHtml(tx.desc)}</td>
+          <td>${escapeHtml(tx.amount)}</td>
+          <td><span class="badge ${escapeHtml(tx.cls)}">${escapeHtml(tx.status)}</span></td>
+        </tr>
       `).join("");
     }
 
     render();
   </script>
-  <script src="./Mock-backend.js></script>
-<!-- ==================== LASTBIT AI SUPPORT WIDGET ==================== -->
-<style>
-  #lb-chat-btn {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #10b981, #059669);
-    border: 2px solid #34d399;
-    color: #ffffff;
-    font-size: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
-    z-index: 9999;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  #lb-chat-btn:hover {
-    transform: scale(1.07);
-    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.55);
-  }
 
-  #lb-chat-box {
-    position: fixed;
-    bottom: 92px;
-    right: 22px;
-    width: 340px;
-    max-width: calc(100vw - 32px);
-    height: 460px;
-    max-height: calc(100vh - 120px);
-    background: #0b132b;
-    border: 1px solid #1e293b;
-    border-radius: 16px;
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-    z-index: 9999;
-    font-family: system-ui, -apple-system, sans-serif;
-    color: #f8fafc;
-  }
-  #lb-chat-box.open {
-    display: flex;
-  }
-
-  .lb-header {
-    background: #111c3a;
-    padding: 12px 14px;
-    border-bottom: 1px solid #1e293b;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .lb-header-title {
-    font-weight: 700;
-    font-size: 14px;
-    color: #ffffff;
-  }
-  .lb-header-sub {
-    font-size: 11px;
-    color: #34d399;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 2px;
-  }
-  .lb-dot {
-    width: 7px;
-    height: 7px;
-    background: #10b981;
-    border-radius: 50%;
-    display: inline-block;
-  }
-  .lb-close {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    font-size: 20px;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .lb-close:hover { color: #ffffff; }
-
-  .lb-messages {
-    flex: 1;
-    padding: 12px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background: #0b132b;
-  }
-  .lb-msg {
-    max-width: 85%;
-    padding: 9px 12px;
-    border-radius: 12px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-  .lb-bot {
-    align-self: flex-start;
-    background: #1e293b;
-    color: #e2e8f0;
-    border-bottom-left-radius: 4px;
-  }
-  .lb-user {
-    align-self: flex-end;
-    background: #059669;
-    color: #ffffff;
-    border-bottom-right-radius: 4px;
-  }
-  .lb-alert-badge {
-    font-size: 11px;
-    text-align: center;
-    color: #94a3b8;
-    background: rgba(30, 41, 59, 0.6);
-    padding: 5px 8px;
-    border-radius: 8px;
-  }
-
-  .lb-quick {
-    display: flex;
-    gap: 6px;
-    padding: 6px 12px;
-    flex-wrap: wrap;
-    background: #0b132b;
-  }
-  .lb-quick button {
-    background: #111c3a;
-    border: 1px solid #334155;
-    color: #cbd5e1;
-    font-size: 11px;
-    padding: 5px 9px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .lb-quick button:hover {
-    border-color: #10b981;
-    color: #34d399;
-  }
-
-  .lb-input-area {
-    display: flex;
-    padding: 10px;
-    gap: 8px;
-    border-top: 1px solid #1e293b;
-    background: #111c3a;
-  }
-  .lb-input-area input {
-    flex: 1;
-    background: #0b132b;
-    border: 1px solid #334155;
-    border-radius: 8px;
-    padding: 8px 10px;
-    color: #ffffff;
-    font-size: 13px;
-    outline: none;
-  }
-  .lb-input-area input:focus {
-    border-color: #10b981;
-  }
-  .lb-input-area button {
-    background: #10b981;
-    border: none;
-    border-radius: 8px;
-    padding: 0 12px;
-    color: #0b132b;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .lb-footer {
-    background: #070d1f;
-    padding: 7px 10px;
-    text-align: center;
-    font-size: 11px;
-    color: #94a3b8;
-    border-top: 1px solid #1e293b;
-  }
-  .lb-footer a {
-    color: #34d399;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .lb-footer a:hover { text-decoration: underline; }
-</style>
-
-<!-- Floating Circle Button -->
-<button id="lb-chat-btn" aria-label="Open Lastbit Support Chat" onclick="lbToggleChat()">🤖</button>
-
-<!-- Chat Window -->
-<div id="lb-chat-box">
-  <div class="lb-header">
-    <div>
-      <div class="lb-header-title">Lastbit Assistant</div>
-      <div class="lb-header-sub"><span class="lb-dot"></span> AI Support Bot (24/7)</div>
-    </div>
-    <button class="lb-close" onclick="lbToggleChat()" aria-label="Close Chat">&times;</button>
-  </div>
-
-  <div class="lb-messages" id="lb-messages">
-    <div class="lb-alert-badge">🤖 Powered by Lastbit AI — Human team notified for sensitive issues</div>
-    <div class="lb-msg lb-bot">
-      Hi there! Welcome to Lastbit 👋 How can I help you with our annual prepaid data plans today?
-    </div>
-  </div>
-
-  <div class="lb-quick">
-    <button onclick="lbQuickSend('Plan info')">Plan Info</button>
-    <button onclick="lbQuickSend('How does delivery work?')">Delivery</button>
-    <button onclick="lbQuickSend('My MoMo payment failed')">Payment Help</button>
-  </div>
-
-  <div class="lb-input-area">
-    <input type="text" id="lb-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') lbSendMsg()">
-    <button onclick="lbSendMsg()">Send</button>
-  </div>
-
-  <div class="lb-footer">
-    WhatsApp / SMS only (no calls): <a href="https://wa.me/233503955158" target="_blank">0503955158</a>
-    &nbsp;|&nbsp;
-    <a href="mailto:lastbit225@gmail.com">lastbit225@gmail.com</a>
-  </div>
-</div>
-
-<script>
-  const LASTBIT_EMAIL = "lastbit225@gmail.com";
-  const LASTBIT_PHONE = "0503955158"; // WhatsApp & SMS only (no calling)
-
-  // Words that automatically flag a message as sensitive and email Lastbit
-  const SENSITIVE_KEYWORDS = [
-    "fail", "failed", "refund", "scam", "fraud", "deduct", "deducted",
-    "error", "missing", "delay", "not received", "no data", "problem",
-    "issue", "complaint", "angry", "help", "human", "agent", "urgent"
-  ];
-
-  function lbToggleChat() {
-    document.getElementById("lb-chat-box").classList.toggle("open");
-  }
-
-  function lbAddMsg(text, type) {
-    const box = document.getElementById("lb-messages");
-    const div = document.createElement("div");
-    div.className = "lb-msg " + (type === "user" ? "lb-user" : "lb-bot");
-    div.textContent = text;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function lbQuickSend(text) {
-    document.getElementById("lb-input").value = text;
-    lbSendMsg();
-  }
-
-  // Silently emails Lastbit when a sensitive message is detected
-  function lbSendEmailAlert(userMessage) {
-    fetch("https://formsubmit.co/ajax/" + LASTBIT_EMAIL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        _subject: "Lastbit AI Alert: Sensitive Customer Chat",
-        message: userMessage,
-        timestamp: new Date().toLocaleString()
-      })
-    }).catch(() => {});
-  }
-
-  function lbSendMsg() {
-    const input = document.getElementById("lb-input");
-    const text = input.value.trim();
-    if (!text) return;
-
-    lbAddMsg(text, "user");
-    input.value = "";
-
-    const lower = text.toLowerCase();
-    const isSensitive = SENSITIVE_KEYWORDS.some(word => lower.includes(word));
-
-    setTimeout(() => {
-      if (isSensitive) {
-        lbSendEmailAlert(text);
-        lbAddMsg(
-          "I've flagged this as sensitive and sent an alert to our human team at " +
-          LASTBIT_EMAIL +
-          ". For faster help, you can also send a WhatsApp or SMS message (no calls) to " +
-          LASTBIT_PHONE + ".",
-          "bot"
-        );
-      } else if (lower.includes("plan") || lower.includes("price") || lower.includes("cost")) {
-        lbAddMsg(
-          "We have 3 annual plans:\n• Plan 1 (Starter): GHS 195/yr (3 GB/mo)\n• Plan 2 (Standard): GHS 300/yr (5 GB/mo)\n• Plan 3 (Power): GHS 600/yr (10 GB/mo)",
-          "bot"
-        );
-      } else if (lower.includes("deliver") || lower.includes("how")) {
-        lbAddMsg(
-          "You pay once a year and your monthly data bundle (MTN, Telecel, or AirtelTigo) is automatically delivered every 30 days.",
-          "bot"
-        );
-      } else if (lower.includes("contact") || lower.includes("number") || lower.includes("email") || lower.includes("review")) {
-        lbAddMsg(
-          "You can reach us on WhatsApp or SMS only (no calling) at " +
-          LASTBIT_PHONE +
-          ", or email " + LASTBIT_EMAIL + ".",
-          "bot"
-        );
-      } else {
-        lbAddMsg(
-          "Thanks for reaching out! Ask me about our plans, how delivery works, or message us on WhatsApp/SMS (no calls) at " +
-          LASTBIT_PHONE + ".",
-          "bot"
-        );
+  <!-- ============ LASTBIT AI SUPPORT WIDGET ============ -->
+  <style>
+    #lb-chat-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: 2px solid #34d399;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
+      z-index: 9999;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    #lb-chat-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.6);
+    }
+    #lb-chat-window {
+      position: fixed;
+      bottom: 94px;
+      right: 22px;
+      width: 350px;
+      max-width: calc(100vw - 24px);
+      height: 490px;
+      max-height: calc(100vh - 130px);
+      background: var(--surface, #0f172a);
+      border: 1px solid var(--border, #233354);
+      border-radius: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+      color: var(--text, #f1f5f9);
+      font-family: inherit;
+    }
+    #lb-chat-window.open {
+      display: flex;
+    }
+    .lb-chat-header {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lb-chat-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .lb-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #86efac;
+      display: inline-block;
+    }
+    .lb-chat-subtitle {
+      font-size: 0.72rem;
+      opacity: 0.9;
+    }
+    #lb-chat-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    #lb-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg, #060b16);
+    }
+    .lb-msg {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      word-wrap: break-word;
+    }
+    .lb-msg.bot {
+      align-self: flex-start;
+      background: var(--surface-2, #162238);
+      border: 1px solid var(--border, #233354);
+      color: var(--text, #f1f5f9);
+      border-bottom-left-radius: 4px;
+    }
+    .lb-msg.user {
+      align-self: flex-end;
+      background: #059669;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .lb-msg.alert {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .lb-alert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .lb-action-link {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .lb-action-link.wa {
+      background: #22c55e;
+      color: #052e16;
+    }
+    .lb-action-link.mail {
+      background: var(--surface, #0f172a);
+      color: var(--text, #f1f5f9);
+      border: 1px solid var(--border, #233354);
+    }
+    #lb-quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--surface, #0f172a);
+      border-top: 1px solid var(--border, #233354);
+    }
+    .lb-chip {
+      background: var(--surface-2, #162238);
+      color: var(--text, #f1f5f9);
+      border: 1px solid var(--border, #233354);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .lb-chip:hover {
+      border-color: var(--accent, #00c896);
+    }
+    #lb-chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px;
+      background: var(--surface, #0f172a);
+      border-top: 1px solid var(--border, #233354);
+    }
+    #lb-chat-input {
+      flex: 1;
+      min-height: 38px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+    #lb-chat-send {
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    #lb-chat-send:hover {
+      background: #047857;
+    }
+    .lb-chat-foot {
+      text-align: center;
+      font-size: 0.69rem;
+      color: var(--muted, #94a3b8);
+      padding: 4px 8px 7px;
+      background: var(--surface, #0f172a);
+    }
+    @media (max-width: 767px) {
+      #lb-chat-btn {
+        bottom: 76px;
+        right: 16px;
       }
-    }, 450);
-  }
-</script>
-<!-- ==================== END LASTBIT AI SUPPORT WIDGET ==================== -->
+      #lb-chat-window {
+        bottom: 146px;
+        right: 12px;
+        width: calc(100vw - 24px);
+      }
+    }
+  </style>
 
-    </body>
+  <button id="lb-chat-btn" type="button" aria-label="Open Lastbit AI Support">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <div id="lb-chat-window" role="dialog" aria-label="Lastbit AI Support Chat">
+    <div class="lb-chat-header">
+      <div>
+        <div class="lb-chat-title">
+          <span class="lb-status-dot"></span>
+          <span>Lastbit AI Support</span>
+        </div>
+        <div class="lb-chat-subtitle">Instant answers · Urgent issue alerts</div>
+      </div>
+      <button id="lb-chat-close" type="button" aria-label="Close chat">×</button>
+    </div>
+
+    <div id="lb-chat-messages">
+      <div class="lb-msg bot">
+        Hi! I'm Lastbit AI Support. Ask about plans, prices, networks, or 30-day expiry — or report any urgent issue and I'll alert our team right away.
+      </div>
+    </div>
+
+    <div id="lb-quick-actions">
+      <button class="lb-chip" type="button" data-q="What are the plan prices?">Plans &amp; Pricing</button>
+      <button class="lb-chip" type="button" data-q="Which networks do you support?">Networks</button>
+      <button class="lb-chip" type="button" data-q="How does the 30-day expiry work?">30-Day Expiry</button>
+      <button class="lb-chip" type="button" data-q="I have an urgent help request">Report Issue</button>
+    </div>
+
+    <form id="lb-chat-form">
+      <input id="lb-chat-input" type="text" placeholder="Type your message..." autocomplete="off" />
+      <button id="lb-chat-send" type="submit">Send</button>
+    </form>
+    <div class="lb-chat-foot">
+      WhatsApp (Messaging only): 0503955158 · lastbit225@gmail.com
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SUPPORT_EMAIL = "lastbit225@gmail.com";
+      const SUPPORT_WHATSAPP_DISPLAY = "0503955158";
+      const SUPPORT_WHATSAPP_LINK = "233503955158";
+      const SENSITIVE_KEYWORDS = [
+        "failed", "refund", "fraud", "error", "complaint",
+        "help", "urgent", "scam", "stolen", "not received", "missing"
+      ];
+
+      const btn = document.getElementById("lb-chat-btn");
+      const win = document.getElementById("lb-chat-window");
+      const closeBtn = document.getElementById("lb-chat-close");
+      const form = document.getElementById("lb-chat-form");
+      const input = document.getElementById("lb-chat-input");
+      const messages = document.getElementById("lb-chat-messages");
+      const quick = document.getElementById("lb-quick-actions");
+
+      function safeText(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function addMessage(html, cls) {
+        const el = document.createElement("div");
+        el.className = "lb-msg " + cls;
+        el.innerHTML = html;
+        messages.appendChild(el);
+        messages.scrollTop = messages.scrollHeight;
+        return el;
+      }
+
+      function toggleChat(force) {
+        const isOpen = typeof force === "boolean" ? force : !win.classList.contains("open");
+        win.classList.toggle("open", isOpen);
+        if (isOpen) input.focus();
+      }
+
+      function findMatchedKeyword(text) {
+        const lower = text.toLowerCase();
+        return SENSITIVE_KEYWORDS.find(kw => lower.includes(kw)) || null;
+      }
+
+      async function sendEmailAlert(userMsg, keyword) {
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${SUPPORT_EMAIL}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `Lastbit Urgent Issue [${keyword.toUpperCase()}]`,
+              _captcha: "false",
+              keyword_detected: keyword,
+              customer_message: userMsg,
+              subscriber_email: (typeof state !== "undefined" && state.loggedIn) ? state.email : "Guest visitor",
+              page_url: window.location.href,
+              timestamp: new Date().toISOString()
+            })
+          });
+          return res.ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function getStandardReply(text) {
+        const q = text.toLowerCase();
+        if (q.includes("price") || q.includes("plan") || q.includes("cost") || q.includes("how much") || q.includes("gb")) {
+          return "Our annual prepaid plans are:<br>• <strong>Plan 1 — Starter:</strong> 3 GB/mo — <strong>GHS 195/yr</strong><br>• <strong>Plan 2 — Standard:</strong> 5 GB/mo — <strong>GHS 300/yr</strong><br>• <strong>Plan 3 — Power:</strong> 10 GB/mo — <strong>GHS 600/yr</strong>";
+        }
+        if (q.includes("network") || q.includes("mtn") || q.includes("telecel") || q.includes("airtel")) {
+          return "Lastbit supports <strong>MTN Ghana</strong>, <strong>Telecel Ghana</strong>, and <strong>AirtelTigo (AT)</strong>.";
+        }
+        if (q.includes("expir") || q.includes("rollover") || q.includes("30") || q.includes("valid")) {
+          return "Each monthly data allocation is delivered every 30 days and has a <strong>strict 30-day expiry</strong> (unused data does not roll over).";
+        }
+        if (q.includes("pay") || q.includes("momo") || q.includes("hubtel") || q.includes("card")) {
+          return "Annual fees are paid securely through <strong>Hubtel</strong> using Mobile Money (MTN / Telecel / AT) or Bank Card (Visa / Mastercard).";
+        }
+        if (q.includes("whatsapp") || q.includes("contact") || q.includes("email") || q.includes("reach")) {
+          return `You can reach us on <strong>WhatsApp (messaging only): ${SUPPORT_WHATSAPP_DISPLAY}</strong> or email <strong>${SUPPORT_EMAIL}</strong>.<div class="lb-alert-actions"><a class="lb-action-link wa" href="https://wa.me/${SUPPORT_WHATSAPP_LINK}" target="_blank" rel="noopener">WhatsApp</a><a class="lb-action-link mail" href="mailto:${SUPPORT_EMAIL}">Email</a></div>`;
+        }
+        return `Thanks for reaching out! Ask about <strong>plans &amp; pricing</strong>, <strong>supported networks</strong>, <strong>30-day expiry</strong>, or <strong>Hubtel payments</strong>. If you have an issue, include words like <em>failed</em>, <em>refund</em>, or <em>urgent</em> to alert our team immediately.`;
+      }
+
+      async function handleUserMessage(raw) {
+        const text = raw.trim();
+        if (!text) return;
+        addMessage(safeText(text), "user");
+
+        const keyword = findMatchedKeyword(text);
+        if (keyword) {
+          const waText = encodeURIComponent(`Hello Lastbit Support, I need help (${keyword}): ${text}`);
+          const statusMsg = addMessage(
+            `We detected a priority issue (<strong>${safeText(keyword)}</strong>). Sending an email alert to <strong>${SUPPORT_EMAIL}</strong> now...`,
+            "bot alert"
+          );
+          const sent = await sendEmailAlert(text, keyword);
+          statusMsg.innerHTML = (sent
+            ? `Priority alert sent to <strong>${SUPPORT_EMAIL}</strong> for keyword <strong>${safeText(keyword)}</strong>. You can also reach us directly below:`
+            : `We couldn't confirm the automatic email right now — please tap a button below to message our support team directly:`)
+            + `<div class="lb-alert-actions">
+                <a class="lb-action-link wa" href="https://wa.me/${SUPPORT_WHATSAPP_LINK}?text=${waText}" target="_blank" rel="noopener">WhatsApp ${SUPPORT_WHATSAPP_DISPLAY} (Msg Only)</a>
+                <a class="lb-action-link mail" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Lastbit Support: ' + keyword)}&body=${encodeURIComponent(text)}">Email Support</a>
+              </div>`;
+          messages.scrollTop = messages.scrollHeight;
+          return;
+        }
+
+        setTimeout(() => {
+          addMessage(getStandardReply(text), "bot");
+        }, 250);
+      }
+
+      btn.addEventListener("click", () => toggleChat());
+      closeBtn.addEventListener("click", () => toggleChat(false));
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && win.classList.contains("open")) toggleChat(false);
+      });
+      quick.addEventListener("click", e => {
+        const chip = e.target.closest(".lb-chip");
+        if (!chip) return;
+        handleUserMessage(chip.dataset.q);
+      });
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const val = input.value;
+        input.value = "";
+        handleUserMessage(val);
+      });
+    })();
+  </script>
+  <script src =/"Mock-backend.js"></script>
+</body>
 </html>
